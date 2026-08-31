@@ -258,7 +258,8 @@ export default function Board({
         ? previewData!.previewBoard[i][boardCol]
         : null
       const isPlacementTile = previewTileData !== null && previewTileData.card !== null && !tiles[i][boardCol].card
-      const isBuffedOrDebuffed = isAffected && tiles[i][boardCol].card !== null
+      const isDestroyedCard = previewTileData !== null && previewTileData.card === null && tiles[i][boardCol].card !== null
+      const isBuffedOrDebuffed = isAffected && tiles[i][boardCol].card !== null && !isDestroyedCard
       const isActiveEffect = activeEffectTiles.has(`${i}-${boardCol}`)
       const effectIndicator = activeEffectIndicators.get(`${i}-${boardCol}`)
       const showEffectIndicator = Boolean(effectIndicator) && !isPlacementTile && !tiles[i][boardCol].card
@@ -268,13 +269,13 @@ export default function Board({
           className={cn(
             color,
             'h-20 md:h-28 xl:h-36 2xl:h-44 w-full border-solid border-2 md:border-4 hover:border-4 border-black md:transition md:duration-300 md:ease-out relative',
-            !tiles[i][boardCol].card && !isPlacementTile && 'flex justify-center items-center',
+            (!tiles[i][boardCol].card || isDestroyedCard) && !isPlacementTile && 'flex justify-center items-center',
             selectedCard && (canPlace(tiles[i][boardCol])
               ? 'cursor-pointer border-green-400 hover:border-green-300'
               : 'cursor-not-allowed hover:border-red-400'),
             isAffected && !isPlacementTile && !isBuffedOrDebuffed && 'border-blue-400',
             isBuffedOrDebuffed && 'border-yellow-400',
-            isActiveEffect && tiles[i][boardCol].card && 'border-green-400',
+            isActiveEffect && tiles[i][boardCol].card && !isDestroyedCard && 'border-green-400',
           )}
           role="button"
           tabIndex={0}
@@ -312,7 +313,7 @@ export default function Board({
                 />
               </div>
               )
-            : !tiles[i][boardCol].card
+            : !tiles[i][boardCol].card || isDestroyedCard
                 ? (
                   <div className={cn(
                     'text-center',
