@@ -1,3 +1,5 @@
+
+
 <h1 align='Center'>
  👑 React Queen's Blood 👑
 </h1>
@@ -59,6 +61,12 @@ Run apps separately if needed:
 ```sh
 $ npm run dev -w @queens-blood/server
 $ npm run dev -w @queens-blood/web
+```
+
+Run shared tests:
+
+```sh
+$ npm run test -w @queens-blood/shared
 ```
 
 Optional environment variables:
